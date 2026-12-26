@@ -6,3 +6,6 @@ matplotlib
 scikit-learn
 joblib
 tensorflow-cpu
+tensorflow
+pytest>=8.0.0
+pytest-benchmark>=4.0.0
