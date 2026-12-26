@@ -46,3 +46,17 @@ git clone [https://github.com/mohdrehan0625/Stock-Price-Trend-Prediction-LSTM.gi
 cd Stock-Price-Trend-Prediction-LSTM
 pip install -r requirements.txt
 streamlit run app.py
+```
+
+## 🧪 Automated Testing & Latency Benchmarks
+
+Verified locally with `pytest` and `pytest-benchmark` (Python 3.11.9, TensorFlow/Keras 2-layer Stacked LSTM):
+
+* **Test Suite:** 13/13 passed (OHLCV schema & indicators, chronological split/scaler leakage guards, serialization round-trip, regression gates, and inference benchmarks)
+* **Inference Latency (`pytest-benchmark`):**
+  * **Batch = 1:** 481.72 ms median (484.04 ms mean, 2.07 OPS)
+  * **Batch = 50:** 531.59 ms median (535.46 ms mean, 1.87 OPS)
+  * **Batch = 200:** 668.88 ms median (670.41 ms mean, 1.49 OPS)
+
+```bash
+PYTHONPATH=. pytest -v --benchmark-json=benchmark.json
